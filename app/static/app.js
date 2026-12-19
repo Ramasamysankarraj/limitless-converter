@@ -1,7 +1,7 @@
 const TOOLS = [
   // Phase 1
   { id: "pdf-to-docx", phase: 1, name: "PDF → Word", hint: ".pdf to .docx", desc: "Edit a PDF assignment or question paper.", accept: ".pdf", multi: false, requires: null },
-  { id: "office-to-pdf", phase: 1, name: "Office → PDF", hint: "Word, PPT, Excel", desc: "Convert .docx, .pptx, or .xlsx to PDF.", accept: ".docx,.doc,.pptx,.ppt,.xlsx,.xls,.odt,.odp,.ods", multi: false, requires: "libreoffice" },
+  { id: "office-to-pdf", phase: 1, name: "Office → PDF", hint: "Word, PPT, Excel", desc: "Convert .docx, .pptx, or .xlsx to PDF.", accept: ".docx,.doc,.pptx,.ppt,.xlsx,.xls,.odt,.odp,.ods", multi: false, requires: null },
   { id: "images-to-pdf", phase: 1, name: "Images → PDF", hint: "JPG, PNG, HEIC", desc: "Combine photos of handwritten notes into one PDF.", accept: ".jpg,.jpeg,.png,.heic,.heif,.webp", multi: true, requires: null },
   { id: "merge-pdf", phase: 1, name: "Merge PDFs", hint: "Combine files", desc: "Combine chapters or assignment parts in any order.", accept: ".pdf", multi: true, requires: null },
   { id: "split-pdf", phase: 1, name: "Split / Extract", hint: "Pick pages", desc: "Extract only the required pages from a PDF.", accept: ".pdf", multi: false, requires: null },

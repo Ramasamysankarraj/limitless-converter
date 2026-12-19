@@ -2,7 +2,7 @@ const DEFAULT_SERVER = "http://127.0.0.1:8000";
 
 const TOOLS = [
   { id: "pdf-to-docx", phase: "Phase 1 — Everyday Essentials", name: "PDF → Word (.docx)", desc: "Edit a PDF assignment or question paper.", accept: ".pdf", multi: false, requires: null },
-  { id: "office-to-pdf", phase: "Phase 1 — Everyday Essentials", name: "Office → PDF", desc: "Convert .docx, .pptx, or .xlsx to PDF.", accept: ".docx,.doc,.pptx,.ppt,.xlsx,.xls,.odt,.odp,.ods", multi: false, requires: "libreoffice" },
+  { id: "office-to-pdf", phase: "Phase 1 — Everyday Essentials", name: "Office → PDF", desc: "Convert .docx, .pptx, or .xlsx to PDF.", accept: ".docx,.doc,.pptx,.ppt,.xlsx,.xls,.odt,.odp,.ods", multi: false, requires: null },
   { id: "images-to-pdf", phase: "Phase 1 — Everyday Essentials", name: "Images → PDF", desc: "Combine JPG, PNG, or HEIC photos into one PDF.", accept: ".jpg,.jpeg,.png,.heic,.heif,.webp", multi: true, requires: null },
   { id: "merge-pdf", phase: "Phase 1 — Everyday Essentials", name: "Merge PDFs", desc: "Combine multiple PDFs in order.", accept: ".pdf", multi: true, requires: null },
   { id: "split-pdf", phase: "Phase 1 — Everyday Essentials", name: "Split / Extract Pages", desc: "Extract specific pages from a PDF.", accept: ".pdf", multi: false, requires: null },

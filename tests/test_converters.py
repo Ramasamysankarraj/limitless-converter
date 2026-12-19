@@ -191,6 +191,60 @@ def test_pdf_to_images_and_pptx():
     assert len(prs.slides) == 2
 
 
+def test_office_to_pdf_and_pdf_to_excel():
+    import docx
+    import openpyxl
+    from pptx import Presentation
+
+    # DOCX -> PDF
+    doc = docx.Document()
+    doc.add_heading("Assignment 1", level=1)
+    doc.add_paragraph("Student submission text.")
+    docx_buf = io.BytesIO()
+    doc.save(docx_buf)
+    r_docx = client.post(
+        "/api/convert/office-to-pdf",
+        files=[("files", ("notes.docx", docx_buf.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))],
+    )
+    assert r_docx.status_code == 200
+    assert r_docx.content.startswith(b"%PDF-")
+
+    # XLSX -> PDF
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Subject", "Marks"])
+    ws.append(["Math", 95])
+    xlsx_buf = io.BytesIO()
+    wb.save(xlsx_buf)
+    r_xlsx = client.post(
+        "/api/convert/office-to-pdf",
+        files=[("files", ("marks.xlsx", xlsx_buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))],
+    )
+    assert r_xlsx.status_code == 200
+    assert r_xlsx.content.startswith(b"%PDF-")
+
+    # PPTX -> PDF
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[0])
+    slide.shapes.title.text = "Lecture 1"
+    pptx_buf = io.BytesIO()
+    prs.save(pptx_buf)
+    r_pptx = client.post(
+        "/api/convert/office-to-pdf",
+        files=[("files", ("deck.pptx", pptx_buf.getvalue(), "application/vnd.openxmlformats-officedocument.presentationml.presentation"))],
+    )
+    assert r_pptx.status_code == 200
+    assert r_pptx.content.startswith(b"%PDF-")
+
+    # PDF -> Excel (using generated table PDF from XLSX->PDF)
+    r_excel = client.post(
+        "/api/convert/pdf-to-excel",
+        files=[("files", ("table.pdf", r_xlsx.content, "application/pdf"))],
+    )
+    assert r_excel.status_code == 200
+    assert r_excel.content.startswith(b"PK")
+
+
 def test_cleanup_expired_jobs():
     job = create_job_dir()
     old_time = time.time() - 700
