@@ -8,9 +8,9 @@ const TOOLS = [
   { id: "compress-pdf", phase: 1, name: "Compress PDF", hint: "Smaller size", desc: "Shrink PDFs to meet portal upload limits.", accept: ".pdf", multi: false, requires: null },
 
   // Phase 2
-  { id: "pdf-to-pptx", phase: 2, name: "PDF → PowerPoint", hint: "Slides (.pptx)", desc: "Turn each PDF page into a PowerPoint slide.", accept: ".pdf", multi: false, requires: "poppler" },
+  { id: "pdf-to-pptx", phase: 2, name: "PDF → PowerPoint", hint: "Slides (.pptx)", desc: "Turn each PDF page into a PowerPoint slide.", accept: ".pdf", multi: false, requires: null },
   { id: "pdf-to-excel", phase: 2, name: "PDF → Excel", hint: "Extract tables", desc: "Pull bordered tables out of PDFs into .xlsx.", accept: ".pdf", multi: false, requires: null },
-  { id: "pdf-to-images", phase: 2, name: "PDF → Images", hint: "JPG / PNG ZIP", desc: "Export PDF pages as high-res images.", accept: ".pdf", multi: false, requires: "poppler" },
+  { id: "pdf-to-images", phase: 2, name: "PDF → Images", hint: "JPG / PNG ZIP", desc: "Export PDF pages as high-res images.", accept: ".pdf", multi: false, requires: null },
   { id: "ocr", phase: 2, name: "OCR Scan", hint: "Searchable PDF", desc: "Make scanned PDFs or images searchable.", accept: ".pdf,.jpg,.jpeg,.png", multi: false, requires: "tesseract" },
   { id: "rotate-pdf", phase: 2, name: "Rotate PDF", hint: "Fix orientation", desc: "Rotate all or selected pages by 90°, 180°, or 270°.", accept: ".pdf", multi: false, requires: null },
 

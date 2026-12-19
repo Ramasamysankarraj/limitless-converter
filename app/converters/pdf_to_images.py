@@ -1,11 +1,11 @@
-"""PDF pages to JPG/PNG images (returned as a ZIP archive)."""
+"""PDF pages to JPG/PNG images (returned as a ZIP archive) using PyMuPDF."""
 
 from __future__ import annotations
 
 import zipfile
 from pathlib import Path
-from pdf2image import convert_from_path
-from pdf2image.exceptions import PDFInfoNotInstalledError, PDFPageCountError, PDFSyntaxError
+import pymupdf
+from PIL import Image
 
 from app.converters.base import ConversionError
 
@@ -29,26 +29,27 @@ def convert_pdf_to_images(
     target_dir = work_dir or output_zip.parent
 
     try:
-        images = convert_from_path(str(input_pdf), dpi=dpi)
-    except PDFInfoNotInstalledError as exc:
-        raise ConversionError(
-            "Poppler (pdftoppm) is not installed on this machine. "
-            "Install Poppler or run via Docker to convert PDF to images.",
-            status_code=503,
-        ) from exc
-    except (PDFPageCountError, PDFSyntaxError) as exc:
-        raise ConversionError("Could not read PDF pages. Ensure it is not corrupted or locked.") from exc
+        doc = pymupdf.open(str(input_pdf))
+    except Exception as exc:
+        raise ConversionError("Could not read PDF. Ensure it is not corrupted or locked.") from exc
 
-    if not images:
-        raise ConversionError("No pages found in PDF.")
+    try:
+        if doc.needs_pass:
+            raise ConversionError("This PDF is password-protected. Unlock it first.")
+        if len(doc) == 0:
+            raise ConversionError("No pages found in PDF.")
 
-    with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for idx, img in enumerate(images, start=1):
-            img_path = target_dir / f"page_{idx:03d}.{ext}"
-            if pil_fmt == "JPEG":
-                img.convert("RGB").save(img_path, format=pil_fmt, quality=90)
-            else:
-                img.save(img_path, format=pil_fmt)
-            zf.write(img_path, arcname=img_path.name)
+        with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for idx, page in enumerate(doc, start=1):
+                pix = page.get_pixmap(dpi=dpi, alpha=False)
+                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                img_path = target_dir / f"page_{idx:03d}.{ext}"
+                if pil_fmt == "JPEG":
+                    img.save(img_path, format=pil_fmt, quality=90)
+                else:
+                    img.save(img_path, format=pil_fmt)
+                zf.write(img_path, arcname=img_path.name)
+    finally:
+        doc.close()
 
     return output_zip

@@ -165,6 +165,32 @@ def test_validation_rejects_bad_magic_and_corrupted():
     assert corrupt_pdf.status_code == 400
 
 
+def test_pdf_to_images_and_pptx():
+    import zipfile
+    from pptx import Presentation
+
+    pdf = _make_pdf_bytes(2)
+
+    img_resp = client.post(
+        "/api/convert/pdf-to-images",
+        files=[("files", ("slides.pdf", pdf, "application/pdf"))],
+        data={"img_format": "png", "dpi": "100"},
+    )
+    assert img_resp.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(img_resp.content)) as zf:
+        names = zf.namelist()
+        assert len(names) == 2
+        assert names[0].endswith(".png")
+
+    pptx_resp = client.post(
+        "/api/convert/pdf-to-pptx",
+        files=[("files", ("slides.pdf", pdf, "application/pdf"))],
+    )
+    assert pptx_resp.status_code == 200
+    prs = Presentation(io.BytesIO(pptx_resp.content))
+    assert len(prs.slides) == 2
+
+
 def test_cleanup_expired_jobs():
     job = create_job_dir()
     old_time = time.time() - 700

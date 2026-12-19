@@ -8,9 +8,9 @@ const TOOLS = [
   { id: "split-pdf", phase: "Phase 1 — Everyday Essentials", name: "Split / Extract Pages", desc: "Extract specific pages from a PDF.", accept: ".pdf", multi: false, requires: null },
   { id: "compress-pdf", phase: "Phase 1 — Everyday Essentials", name: "Compress PDF", desc: "Shrink PDF file size for portal uploads.", accept: ".pdf", multi: false, requires: null },
 
-  { id: "pdf-to-pptx", phase: "Phase 2 — Slides, Tables & OCR", name: "PDF → PowerPoint", desc: "Turn each PDF page into a slide.", accept: ".pdf", multi: false, requires: "poppler" },
+  { id: "pdf-to-pptx", phase: "Phase 2 — Slides, Tables & OCR", name: "PDF → PowerPoint", desc: "Turn each PDF page into a slide.", accept: ".pdf", multi: false, requires: null },
   { id: "pdf-to-excel", phase: "Phase 2 — Slides, Tables & OCR", name: "PDF → Excel (.xlsx)", desc: "Extract bordered tables into spreadsheets.", accept: ".pdf", multi: false, requires: null },
-  { id: "pdf-to-images", phase: "Phase 2 — Slides, Tables & OCR", name: "PDF → Images (ZIP)", desc: "Export PDF pages as PNG or JPG images.", accept: ".pdf", multi: false, requires: "poppler" },
+  { id: "pdf-to-images", phase: "Phase 2 — Slides, Tables & OCR", name: "PDF → Images (ZIP)", desc: "Export PDF pages as PNG or JPG images.", accept: ".pdf", multi: false, requires: null },
   { id: "ocr", phase: "Phase 2 — Slides, Tables & OCR", name: "OCR Scan", desc: "Make scanned PDFs or images searchable.", accept: ".pdf,.jpg,.jpeg,.png", multi: false, requires: "tesseract" },
   { id: "rotate-pdf", phase: "Phase 2 — Slides, Tables & OCR", name: "Rotate PDF", desc: "Rotate all or selected PDF pages.", accept: ".pdf", multi: false, requires: null },
 
