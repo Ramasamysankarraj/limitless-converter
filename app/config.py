@@ -53,12 +53,11 @@ def find_binary(*names: str) -> str | None:
 
 
 def get_capabilities() -> dict[str, bool]:
-    """Detect which external system tools are installed on the host."""
+    """Detect which optional external system tools are installed on the host."""
     return {
         "libreoffice": find_binary("soffice", "libreoffice") is not None,
         "ghostscript": find_binary("gs", "gswin64c", "gswin32c") is not None,
         "tesseract": find_binary("tesseract") is not None,
-        "poppler": find_binary("pdftoppm") is not None,
         "ffmpeg": find_binary("ffmpeg") is not None,
     }
 
