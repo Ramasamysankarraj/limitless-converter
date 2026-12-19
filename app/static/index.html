@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limitless Converter — Free, Private, All-in-One</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">100% Free &amp; Open-Source • No Ads • No Sign-Up</div>
+      <h1>Limitless Converter</h1>
+      <p class="subtitle">
+        Convert assignments, lecture slides, scanned notes, and recordings in one click.
+        <strong>Files are deleted automatically right after conversion.</strong>
+      </p>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="tools-panel" aria-label="Conversion Tools">
+      <h2>1. Choose a Tool</h2>
+
+      <div class="tool-group">
+        <h3>Phase 1 — Everyday Essentials</h3>
+        <div class="tool-grid" id="tool-grid-phase1"></div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Phase 2 — Slides, Tables &amp; OCR</h3>
+        <div class="tool-grid" id="tool-grid-phase2"></div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Phase 3 — Security, iPhone &amp; Media</h3>
+        <div class="tool-grid" id="tool-grid-phase3"></div>
+      </div>
+    </section>
+
+    <section class="converter-panel" aria-label="Upload and Convert">
+      <div class="panel-header">
+        <div>
+          <h2 id="active-tool-title">PDF to Word (.docx)</h2>
+          <p id="active-tool-desc" class="muted">Edit a PDF assignment or question paper.</p>
+        </div>
+        <span id="tool-status-pill" class="status-pill ready">Ready</span>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload files">
+        <input id="file-input" type="file" hidden />
+        <div class="drop-icon">📄</div>
+        <p class="drop-title">Drag &amp; drop your file(s) here</p>
+        <p class="drop-sub">or <span class="link-like">browse from device</span></p>
+        <p id="accept-hint" class="accept-hint">Accepted: .pdf (up to 25 MB)</p>
+      </div>
+
+      <ul id="file-list" class="file-list" hidden></ul>
+
+      <div id="options-panel" class="options-panel" hidden></div>
+
+      <div class="actions">
+        <button id="convert-btn" class="btn-primary" disabled>Convert Now</button>
+        <button id="clear-btn" class="btn-secondary" hidden>Clear</button>
+      </div>
+
+      <div id="progress-box" class="progress-box" hidden>
+        <div class="spinner"></div>
+        <span>Converting securely... your file will be deleted right after.</span>
+      </div>
+
+      <div id="result-box" class="result-box" hidden>
+        <div class="result-info">
+          <strong>Conversion complete!</strong>
+          <p id="result-stats" class="muted"></p>
+          <p id="result-note" class="note-text" hidden></p>
+        </div>
+        <a id="download-link" class="btn-download" download>Download File</a>
+      </div>
+
+      <div id="error-box" class="error-box" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Privacy-first: every upload runs in an isolated temporary folder and is purged immediately after download or within 10 minutes.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
